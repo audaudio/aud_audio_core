@@ -57,6 +57,45 @@ void main() {
     });
   });
 
+  group('AudOscInt64', () {
+    test('has the type tag h, next to an int with i', () {
+      final message = AudOscMessage('/a', [const AudOscInt64(5), 5]);
+      expect(message.typeTags, ',hi');
+      expect(message.toString(), 'AudOscMessage(/a ,hi [AudOscInt64(5), 5])');
+    });
+
+    test('goes to JSON and back as an integer of 64 bits', () {
+      final message = AudOscMessage('/a', [
+        const AudOscInt64(5),
+        5,
+        const AudOscInt64(-(1 << 40)),
+      ]);
+      expect(message.toJson()['arguments'], [
+        {'h': 5},
+        {'i': 5},
+        {'h': -(1 << 40)},
+      ]);
+      final back = AudOscMessage.fromJson(message.toJson());
+      expect(back, message);
+      expect(back.arguments.first, isA<AudOscInt64>());
+      expect(back.arguments[1], isA<int>());
+    });
+
+    test('equals the same value, and no int', () {
+      // Built at run time: equal constants would be one object.
+      final five = AudOscInt64(int.parse('5'));
+      expect(five, const AudOscInt64(5));
+      expect(five.hashCode, const AudOscInt64(5).hashCode);
+      expect(five, isNot(const AudOscInt64(6)));
+      expect(five, isNot(5));
+      expect(
+        AudOscMessage('/a', [five]),
+        AudOscMessage('/a', [const AudOscInt64(5)]),
+      );
+      expect(AudOscMessage('/a', [five]), isNot(AudOscMessage('/a', [5])));
+    });
+  });
+
   group('AudOscMessage', () {
     test('validates the address and the arguments', () {
       final message = AudOscMessage('/graph/1/node/2/param/gain', [0.5, 10]);

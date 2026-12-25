@@ -1,5 +1,14 @@
 # Changelog
 
+## Unreleased
+
+### Added
+
+- Add an integer argument of 64 bits to the messages
+
+AudOscInt64 has the type tag h, whatever its value; a plain int stays i
+Co-Authored-By: Claude Opus 5.6 [noreply@anthropic.com](mailto:noreply@anthropic.com)
+
 ## 1.0.1 - 2026-12-25
 
 ### Changed
@@ -36,6 +45,7 @@
 
 - Keep test within the test_api that flutter_test pins
 
+
 ## 0.6.0 - 2026-10-28
 
 ### Changed
@@ -61,6 +71,7 @@
 - Upgrade the dependencies published since the first pass
 
 - Lift the lock file to the newest resolvable versions
+
 
 ## 0.5.4 - 2026-10-24
 
@@ -143,6 +154,7 @@
 - load_cancelled reads as cancelled once the engine removes the instance
 
 - A task may call the AudHostApi it was posted through until it returns
+
 
 ## 0.4.0 - 2026-10-09
 

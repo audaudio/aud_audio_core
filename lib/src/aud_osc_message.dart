@@ -81,13 +81,36 @@ class AudOscTimetag {
 }
 
 // #############################################################################
-/// The OSC 1.1 type tags of the arguments the engine speaks: `i` int, `f`
-/// float, `s` string, `b` blob, `T` true, `F` false, `N` nil, `I` impulse
-/// and `t` timetag.
+/// An integer argument that travels as 64 bits, type tag `h`, however small
+/// its value is: for a receiver that takes no `i`. A plain `int` has the
+/// type tag `i`.
+class AudOscInt64 {
+  /// Creates the argument of [value].
+  const AudOscInt64(this.value);
+
+  /// The integer.
+  final int value;
+
+  @override
+  bool operator ==(Object other) =>
+      other is AudOscInt64 && other.value == value;
+
+  @override
+  int get hashCode => Object.hash(AudOscInt64, value);
+
+  @override
+  String toString() => 'AudOscInt64($value)';
+}
+
+// #############################################################################
+/// The OSC 1.1 type tags of the arguments the engine speaks: `i` int, `h`
+/// an integer of 64 bits, `f` float, `s` string, `b` blob, `T` true, `F`
+/// false, `N` nil, `I` impulse and `t` timetag.
 abstract final class AudOscTypeTags {
   /// The type tag of [argument].
   static String of(Object? argument) => switch (argument) {
     int() => 'i',
+    AudOscInt64() => 'h',
     double() => 'f',
     String() => 's',
     Uint8List() => 'b',
@@ -107,6 +130,7 @@ abstract final class AudOscTypeTags {
   /// form for.
   static Object? toJson(Object? argument) => switch (argument) {
     int() => {'i': argument},
+    AudOscInt64() => {'h': argument.value},
     double() => {'f': argument},
     String() => {'s': argument},
     Uint8List() => {'b': base64Encode(argument)},
@@ -118,6 +142,7 @@ abstract final class AudOscTypeTags {
   /// The argument of its JSON form of [toJson].
   static Object? fromJson(Object? json) => switch (json) {
     {'i': final num value} => value.toInt(),
+    {'h': final num value} => AudOscInt64(value.toInt()),
     {'f': final num value} => value.toDouble(),
     {'s': final String value} => value,
     {'b': final String value} => base64Decode(value),
