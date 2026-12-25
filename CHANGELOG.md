@@ -6,7 +6,11 @@
 
 - Add an integer argument of 64 bits to the messages
 
-AudOscInt64 has the type tag h, whatever its value; a plain int stays i
+### Changed
+
+- Tell how to send an integer as 64 bits
+
+A blog post about AudOscInt64
 Co-Authored-By: Claude Opus 5.6 [noreply@anthropic.com](mailto:noreply@anthropic.com)
 
 ## 1.0.1 - 2026-12-25
