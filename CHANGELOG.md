@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.1.0 - 2026-12-26
 
 ### Added
 
@@ -9,9 +9,6 @@
 ### Changed
 
 - Tell how to send an integer as 64 bits
-
-A blog post about AudOscInt64
-Co-Authored-By: Claude Opus 5.6 [noreply@anthropic.com](mailto:noreply@anthropic.com)
 
 ## 1.0.1 - 2026-12-25
 
@@ -49,7 +46,6 @@ Co-Authored-By: Claude Opus 5.6 [noreply@anthropic.com](mailto:noreply@anthropic
 
 - Keep test within the test_api that flutter_test pins
 
-
 ## 0.6.0 - 2026-10-28
 
 ### Changed
@@ -75,7 +71,6 @@ Co-Authored-By: Claude Opus 5.6 [noreply@anthropic.com](mailto:noreply@anthropic
 - Upgrade the dependencies published since the first pass
 
 - Lift the lock file to the newest resolvable versions
-
 
 ## 0.5.4 - 2026-10-24
 
@@ -158,7 +153,6 @@ Co-Authored-By: Claude Opus 5.6 [noreply@anthropic.com](mailto:noreply@anthropic
 - load_cancelled reads as cancelled once the engine removes the instance
 
 - A task may call the AudHostApi it was posted through until it returns
-
 
 ## 0.4.0 - 2026-10-09
 
