@@ -185,6 +185,7 @@ adapter.convert(AudOscMessage('/graph/1/node/2/param/gain', [0.5]));
 adapter.convert(AudOscMessage('/graph/1/node/2/msg/num_regions'));
 // [AudMessageCommand(node: 20, message: /num_regions)], for a node with
 // messages (osc-002)
+AudOscMessage('/a', [5, const AudOscInt64(5)]).typeTags; // ,ih: 32 and 64 bits
 
 final preset = AudNodePreset.defaults(descriptor);  // JSON schema in doc/schemas
 preset.validate(descriptor);                        // [] when it fits

@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.1.0 - 2026-12-26
+
+### Added
+
+- Add an integer argument of 64 bits to the messages
+
+### Changed
+
+- Tell how to send an integer as 64 bits
+
 ## 1.0.1 - 2026-12-25
 
 ### Changed
